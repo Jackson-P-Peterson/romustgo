@@ -1,6 +1,8 @@
 import { spawn } from "child_process";
 import net from "net";
 
+const PREFERRED_PORT = Number(process.env.PORT) || 3456;
+
 function isPortFree(port) {
   return new Promise((resolve) => {
     const server = net.createServer();
@@ -10,11 +12,11 @@ function isPortFree(port) {
   });
 }
 
-async function findPort(start = 3000) {
-  for (let port = start; port < start + 50; port++) {
+async function findPort(start = PREFERRED_PORT) {
+  for (let port = start; port < start + 20; port++) {
     if (await isPortFree(port)) return port;
   }
-  throw new Error("No open port found in range 3000–3049");
+  throw new Error(`No open port found starting at ${start}`);
 }
 
 function startDev(port) {
@@ -32,12 +34,17 @@ async function main() {
   let port = await findPort();
 
   for (let attempt = 0; attempt < 10; attempt++) {
-    console.log(`\n  ▶ RoMustGo dev server → http://localhost:${port}\n`);
+    console.log("");
+    console.log("  ╔══════════════════════════════════════════════════════╗");
+    console.log("  ║  RoMustGo.com — local dev server                     ║");
+    console.log(`  ║  → http://localhost:${port}                            ║`);
+    console.log("  ║  (Do NOT use :3000 — other projects use that port)    ║");
+    console.log("  ╚══════════════════════════════════════════════════════╝");
+    console.log("");
 
     const code = await startDev(port);
     if (code === 0) return;
 
-    // Port was claimed between check and bind — try the next one
     port = await findPort(port + 1);
   }
 }

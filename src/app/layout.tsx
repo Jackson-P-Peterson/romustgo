@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
-import { OG_IMAGE_PATH, SITE_URL } from "@/lib/constants";
+import { OG_IMAGE_PATH, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, SITE_URL } from "@/lib/constants";
 import { StructuredData } from "@/components/StructuredData";
 import "./globals.css";
 
@@ -70,9 +70,10 @@ export const metadata: Metadata = {
     images: [
       {
         url: OG_IMAGE_PATH,
-        width: 1600,
-        height: 900,
-        alt: "Ro Khanna — Ro Must Go",
+        width: OG_IMAGE_WIDTH,
+        height: OG_IMAGE_HEIGHT,
+        alt: "Ro Khanna on CNBC — Congressional Stock Trading: Should Rules Be Stricter?",
+        type: "image/png",
       },
     ],
   },
@@ -81,7 +82,10 @@ export const metadata: Metadata = {
     title: "Ro Must Go | Demand Ro Khanna Resign",
     description:
       "He built a $27M fortune trading weapons & fossil fuels while crusading against them. Sign the petition.",
-    images: [OG_IMAGE_PATH],
+    images: {
+      url: OG_IMAGE_PATH,
+      alt: "Ro Khanna on CNBC — Congressional Stock Trading: Should Rules Be Stricter?",
+    },
   },
   robots: {
     index: true,
@@ -103,11 +107,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}>
-      <head>
+      <body className="font-sans">
         <StructuredData />
-        <link rel="author" href="https://opportunity.vote" />
-      </head>
-      <body className="font-sans">{children}</body>
+        {children}
+      </body>
     </html>
   );
 }

@@ -11,19 +11,19 @@ export function SectionHeader({ number, label, title, subtitle }: SectionHeaderP
   return (
     <div className="relative">
       <span
-        className="pointer-events-none absolute -left-2 -top-8 select-none font-mono text-[5rem] font-bold leading-none text-file-border/40 sm:-top-12 sm:text-[7rem] md:-left-4"
+        className="pointer-events-none absolute -left-1 -top-4 select-none font-mono text-[3.5rem] font-bold leading-none text-file-border/30 sm:-left-2 sm:-top-8 sm:text-[5rem] md:-top-12 md:text-[7rem]"
         aria-hidden="true"
       >
         {number}
       </span>
       <p className="dossier-label">{label}</p>
-      <h2 className="mt-3 font-serif text-3xl leading-[1.1] tracking-tight sm:text-4xl md:text-5xl text-balance">
+      <h2 className="mt-2 font-serif text-2xl leading-[1.15] tracking-tight sm:mt-3 sm:text-4xl md:text-5xl text-balance">
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-4 max-w-3xl text-lg text-ink-muted sm:text-xl">{subtitle}</p>
+        <p className="mt-3 max-w-3xl text-base text-ink-muted sm:mt-4 sm:text-xl">{subtitle}</p>
       )}
-      <div className="section-rule mt-8 max-w-xs" />
+      <div className="section-rule mt-5 max-w-xs sm:mt-8" />
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { DONATE_URL, OG_IMAGE_PATH, SITE_URL } from "@/lib/constants";
+import { DONATE_URL, OG_IMAGE_PATH, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, SITE_URL } from "@/lib/constants";
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -40,8 +40,9 @@ const structuredData = {
       primaryImageOfPage: {
         "@type": "ImageObject",
         url: `${SITE_URL}${OG_IMAGE_PATH}`,
-        width: 1600,
-        height: 900,
+        width: OG_IMAGE_WIDTH,
+        height: OG_IMAGE_HEIGHT,
+        caption: "Ro Khanna on CNBC — Congressional Stock Trading: Should Rules Be Stricter?",
       },
     },
     {

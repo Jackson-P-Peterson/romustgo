@@ -3,17 +3,20 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { FormEvent, useEffect, useState } from "react";
+import type { PetitionSubmission } from "@/lib/constants";
 
 interface PetitionModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSubmit: (data: { name: string; email: string; zip: string }) => void;
+  onSubmit: (data: PetitionSubmission) => void | Promise<void>;
 }
 
 export function PetitionModal({ isOpen, onClose, onSubmit }: PetitionModalProps) {
   const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [zip, setZip] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     if (isOpen) {
@@ -28,20 +31,69 @@ export function PetitionModal({ isOpen, onClose, onSubmit }: PetitionModalProps)
 
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape" && !submitting) onClose();
     };
     if (isOpen) window.addEventListener("keydown", handleEscape);
     return () => window.removeEventListener("keydown", handleEscape);
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, submitting]);
 
-  const handleSubmit = (e: FormEvent) => {
+  useEffect(() => {
+    if (!isOpen) {
+      setError("");
+      setSubmitting(false);
+    }
+  }, [isOpen]);
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !zip.trim()) return;
-    onSubmit({ name: name.trim(), email: email.trim(), zip: zip.trim() });
-    setName("");
-    setEmail("");
-    setZip("");
-    onClose();
+    if (submitting) return;
+
+    const trimmedName = name.trim();
+    const trimmedPhone = phone.trim();
+    const trimmedEmail = email.trim();
+
+    if (!trimmedName || !trimmedPhone || !trimmedEmail) {
+      setError("Name, phone, and email are required.");
+      return;
+    }
+
+    setSubmitting(true);
+    setError("");
+
+    try {
+      const response = await fetch("/api/petition", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: trimmedName,
+          phone: trimmedPhone,
+          email: trimmedEmail,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || "Submission failed.");
+      }
+
+      await onSubmit({
+        name: trimmedName,
+        phone: trimmedPhone,
+        email: trimmedEmail,
+      });
+
+      setName("");
+      setPhone("");
+      setEmail("");
+      onClose();
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Unable to submit. Please try again."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -54,7 +106,7 @@ export function PetitionModal({ isOpen, onClose, onSubmit }: PetitionModalProps)
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             className="fixed inset-0 z-[100] bg-void/90 backdrop-blur-md"
-            onClick={onClose}
+            onClick={submitting ? undefined : onClose}
             aria-hidden="true"
           />
           <motion.div
@@ -73,17 +125,15 @@ export function PetitionModal({ isOpen, onClose, onSubmit }: PetitionModalProps)
             >
               <button
                 onClick={onClose}
-                className="absolute right-4 top-4 p-1.5 text-ink-faint transition-colors hover:text-ink"
+                disabled={submitting}
+                className="absolute right-4 top-4 p-1.5 text-ink-faint transition-colors hover:text-ink disabled:opacity-40"
                 aria-label="Close modal"
               >
                 <X className="h-5 w-5" />
               </button>
 
               <p className="dossier-label">Official Record</p>
-              <h2
-                id="petition-modal-title"
-                className="mt-2 font-serif text-3xl"
-              >
+              <h2 id="petition-modal-title" className="mt-2 font-serif text-3xl">
                 Sign the Petition
               </h2>
               <p className="mb-6 mt-2 text-sm text-ink-muted">
@@ -92,56 +142,74 @@ export function PetitionModal({ isOpen, onClose, onSubmit }: PetitionModalProps)
 
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label htmlFor="petition-name" className="mb-1.5 block font-mono text-[10px] uppercase tracking-wider text-ink-faint">
-                    Full Name
+                  <label
+                    htmlFor="petition-name"
+                    className="mb-1.5 block font-mono text-[10px] uppercase tracking-wider text-ink-faint"
+                  >
+                    Name
                   </label>
                   <input
                     id="petition-name"
                     type="text"
                     required
+                    disabled={submitting}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full border border-file-border bg-void px-4 py-3 text-ink placeholder:text-ink-faint/50 focus:border-crimson focus:outline-none focus:ring-1 focus:ring-crimson"
+                    className="w-full border border-file-border bg-void px-4 py-3 text-ink placeholder:text-ink-faint/50 focus:border-crimson focus:outline-none focus:ring-1 focus:ring-crimson disabled:opacity-60"
                     placeholder="Jane Doe"
                   />
                 </div>
                 <div>
-                  <label htmlFor="petition-email" className="mb-1.5 block font-mono text-[10px] uppercase tracking-wider text-ink-faint">
+                  <label
+                    htmlFor="petition-phone"
+                    className="mb-1.5 block font-mono text-[10px] uppercase tracking-wider text-ink-faint"
+                  >
+                    Phone
+                  </label>
+                  <input
+                    id="petition-phone"
+                    type="tel"
+                    required
+                    disabled={submitting}
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    className="w-full border border-file-border bg-void px-4 py-3 text-ink placeholder:text-ink-faint/50 focus:border-crimson focus:outline-none focus:ring-1 focus:ring-crimson disabled:opacity-60"
+                    placeholder="(408) 555-0123"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="petition-email"
+                    className="mb-1.5 block font-mono text-[10px] uppercase tracking-wider text-ink-faint"
+                  >
                     Email
                   </label>
                   <input
                     id="petition-email"
                     type="email"
                     required
+                    disabled={submitting}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full border border-file-border bg-void px-4 py-3 text-ink placeholder:text-ink-faint/50 focus:border-crimson focus:outline-none focus:ring-1 focus:ring-crimson"
+                    className="w-full border border-file-border bg-void px-4 py-3 text-ink placeholder:text-ink-faint/50 focus:border-crimson focus:outline-none focus:ring-1 focus:ring-crimson disabled:opacity-60"
                     placeholder="you@example.com"
                   />
                 </div>
-                <div>
-                  <label htmlFor="petition-zip" className="mb-1.5 block font-mono text-[10px] uppercase tracking-wider text-ink-faint">
-                    ZIP Code (California)
-                  </label>
-                  <input
-                    id="petition-zip"
-                    type="text"
-                    required
-                    pattern="[0-9]{5}"
-                    maxLength={5}
-                    value={zip}
-                    onChange={(e) => setZip(e.target.value.replace(/\D/g, "").slice(0, 5))}
-                    className="w-full border border-file-border bg-void px-4 py-3 text-ink placeholder:text-ink-faint/50 focus:border-crimson focus:outline-none focus:ring-1 focus:ring-crimson"
-                    placeholder="95110"
-                  />
-                </div>
+
+                {error && (
+                  <p className="font-mono text-xs text-crimson" role="alert">
+                    {error}
+                  </p>
+                )}
+
                 <motion.button
                   type="submit"
-                  whileHover={{ scale: 1.01 }}
-                  whileTap={{ scale: 0.99 }}
-                  className="btn-primary w-full text-sm"
+                  disabled={submitting}
+                  whileHover={submitting ? undefined : { scale: 1.01 }}
+                  whileTap={submitting ? undefined : { scale: 0.99 }}
+                  className="btn-primary w-full text-sm disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  Add My Name
+                  {submitting ? "Submitting…" : "Add My Name"}
                 </motion.button>
               </form>
             </div>

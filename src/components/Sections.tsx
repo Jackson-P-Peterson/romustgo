@@ -30,50 +30,50 @@ const TRADE_CARDS = [
     icon: Shield,
     exhibit: "A",
     company: "Honeywell",
-    detail: "Nuclear weapons supply chain — Minuteman III, GBSD",
-    trade: "Post-pledge purchases · $15,001–$50,000 range",
+    details: ["Nuclear weapons supply chain", "Minuteman III", "GBSD"],
+    trades: ["Post-pledge purchases", "$15,001–$50,000"],
   },
   {
     icon: Bomb,
     exhibit: "B",
     company: "Leidos / Dynetics",
-    detail: "MOAB bomb, hypersonic weapons systems",
-    trade: "Continued trading after divestment promise · $50,001–$100,000",
+    details: ["MOAB bomb", "Hypersonic weapons systems"],
+    trades: ["Continued trading after divestment promise", "$50,001–$100,000"],
   },
   {
     icon: Rocket,
     exhibit: "C",
     company: "General Dynamics",
-    detail: "Nuclear submarines, major DoD prime contractor",
-    trade: "Multiple transactions · $100,001–$250,000 range",
+    details: ["Nuclear submarines", "Major DoD prime contractor"],
+    trades: ["Multiple transactions", "$100,001–$250,000"],
   },
   {
     icon: Fuel,
     exhibit: "D",
     company: "Phillips 66",
-    detail: "Refining, fossil fuel infrastructure",
-    trade: "Bought after fossil fuel divestment pledge · $15,001–$50,000",
+    details: ["Refining", "Fossil fuel infrastructure"],
+    trades: ["Bought after fossil fuel divestment pledge", "$15,001–$50,000"],
   },
   {
     icon: Zap,
     exhibit: "E",
     company: "Coterra Energy",
-    detail: "Fracking operations, natural gas extraction",
-    trade: "Active trading throughout 2024–2025 · $50,001–$100,000",
+    details: ["Fracking operations", "Natural gas extraction"],
+    trades: ["Active trading throughout 2024–2025", "$50,001–$100,000"],
   },
   {
     icon: Zap,
     exhibit: "F",
     company: "Xcel Energy",
-    detail: "Coal-fired power plants, utility fossil portfolio",
-    trade: "Post-pledge acquisition · $15,001–$50,000",
+    details: ["Coal-fired power plants", "Utility fossil portfolio"],
+    trades: ["Post-pledge acquisition", "$15,001–$50,000"],
   },
 ];
 
 const CONTRADICTIONS = [
   {
     says: "“I don’t take PAC money.”",
-    does: "Relied heavily on Silicon Valley bundlers who raised millions — then lost them after the wealth tax fight.",
+    does: "Relied on Silicon Valley bundlers who raised millions — then attacked them with a wealth tax endorsement.",
   },
   {
     says: "“We must divest from weapons manufacturers.”",
@@ -126,8 +126,8 @@ export function Sections({ petitionCount, onSignPetition, onCopyLink }: Sections
             />
           </FadeIn>
 
-          <FadeIn delay={0.1} className="mt-12">
-            <div className="stat-block py-8 md:py-12">
+          <FadeIn delay={0.1} className="section-stack">
+            <div className="stat-block py-6 md:py-12">
               <p className="font-serif text-[clamp(2.5rem,8vw,5.5rem)] leading-none text-crimson">
                 $55.7 MILLION
               </p>
@@ -138,7 +138,7 @@ export function Sections({ petitionCount, onSignPetition, onCopyLink }: Sections
             </div>
           </FadeIn>
 
-          <FadeIn delay={0.2} className="mt-10 max-w-4xl">
+          <FadeIn delay={0.2} className="mt-6 max-w-4xl md:mt-10">
             <p className="text-lg leading-relaxed text-ink-muted">
               As co-chair of the Congressional Progressive Caucus, Khanna rails against corporate greed
               and Wall Street landlords. He co-sponsored the{" "}
@@ -166,27 +166,33 @@ export function Sections({ petitionCount, onSignPetition, onCopyLink }: Sections
             />
           </FadeIn>
 
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="section-stack grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             {TRADE_CARDS.map((card, i) => (
               <FadeIn key={card.company} delay={i * 0.05}>
-                <motion.div whileHover={{ y: -3 }} className="exhibit-card h-full p-6 md:p-7">
+                <motion.div whileHover={{ y: -3 }} className="exhibit-card h-full p-5 md:p-7">
                   <div className="flex items-center justify-between">
-                    <card.icon className="h-7 w-7 text-crimson" strokeWidth={1.5} />
+                    <card.icon className="h-6 w-6 text-crimson sm:h-7 sm:w-7" strokeWidth={1.5} />
                     <span className="font-mono text-[10px] uppercase tracking-widest text-ink-faint">
                       Exhibit {card.exhibit}
                     </span>
                   </div>
-                  <h3 className="mt-5 font-serif text-2xl">{card.company}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">{card.detail}</p>
-                  <p className="mt-5 border-t border-file-border pt-4 font-mono text-xs text-crimson">
-                    {card.trade}
-                  </p>
+                  <h3 className="mt-4 font-serif text-xl sm:mt-5 sm:text-2xl">{card.company}</h3>
+                  <ul className="exhibit-list text-ink-muted">
+                    {card.details.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                  <ul className="exhibit-list exhibit-list-trade mt-3 border-t border-file-border pt-3">
+                    {card.trades.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
                 </motion.div>
               </FadeIn>
             ))}
           </div>
 
-          <FadeIn delay={0.3} className="mt-14">
+          <FadeIn delay={0.3} className="mt-8 md:mt-12">
             <blockquote className="pull-quote">
               &ldquo;Code Pink celebrated that the Khannas had &lsquo;no investments in weapons
               manufacturers.&rsquo; The trades continued anyway.&rdquo;
@@ -200,27 +206,31 @@ export function Sections({ petitionCount, onSignPetition, onCopyLink }: Sections
           <FadeIn>
             <SectionHeader
               number="03"
-              label="The Wealth Tax Civil War"
+              label="The Broken Alliance"
               title={
                 <>
-                  The Silicon Valley Elite Turned on Him — and They&apos;re Spending{" "}
-                  <span className="text-crimson">Tens of Millions</span> to Destroy Him
+                  The Leaders Who Built His Career{" "}
+                  <span className="text-crimson">Stopped Funding the Act</span>
                 </>
               }
             />
           </FadeIn>
 
-          <FadeIn delay={0.1} className="mt-10 max-w-4xl space-y-5">
+          <FadeIn delay={0.1} className="section-stack max-w-4xl space-y-4 md:space-y-5">
             <p className="text-lg leading-relaxed text-ink-muted">
-              Khanna endorsed a <strong className="text-ink">5% wealth tax</strong> on billionaires.
-              Within weeks, the tech elite that built his career turned their firepower against him.
+              Khanna endorsed a <strong className="text-ink">5% wealth tax</strong> on the same
+              innovators who bundled millions, opened doors, and put him in Congress. He didn&apos;t
+              challenge Wall Street — he turned on the people who actually built his career.
             </p>
             <div className="grid gap-px border border-file-border bg-file-border sm:grid-cols-2">
               {[
-                { name: "Sergey Brin", detail: "$20M+ to defeat Khanna-aligned candidates" },
+                {
+                  name: "Sergey Brin",
+                  detail: "$20M+ supporting reform-minded candidates across California",
+                },
                 {
                   name: "Schmidt · Thiel · Tan · Conway",
-                  detail: "Coordinated opposition spending",
+                  detail: "Backing competitive primaries and real accountability in CA-17",
                 },
               ].map((item) => (
                 <div key={item.name} className="bg-file-raised px-5 py-4">
@@ -230,14 +240,15 @@ export function Sections({ petitionCount, onSignPetition, onCopyLink }: Sections
               ))}
             </div>
             <p className="text-lg leading-relaxed text-ink-muted">
-              Their money funded the{" "}
-              <strong className="text-ink">&ldquo;Building a Better California&rdquo;</strong> dark
-              money apparatus and bankrolled the{" "}
-              <strong className="text-ink">Ethan Agarwal</strong> primary challenge. Khanna&apos;s own
-              populist posturing finally cost him the billionaire money that put him in office.
+              Support shifted to{" "}
+              <strong className="text-ink">&ldquo;Building a Better California&rdquo;</strong> and
+              the <strong className="text-ink">Ethan Agarwal</strong> primary challenge — not because
+              Khanna&apos;s opponents are villains, but because Khanna&apos;s performative populism
+              finally collided with the record. The coalition that elevated him is now investing in
+              an alternative who can win.
             </p>
             <p className="font-mono text-sm uppercase tracking-widest text-crimson">
-              He picked a fight with his patrons. They are finishing the job.
+              He burned the bridge. CA-17 gets a real choice.
             </p>
           </FadeIn>
         </div>
@@ -261,7 +272,7 @@ export function Sections({ petitionCount, onSignPetition, onCopyLink }: Sections
             </div>
           </FadeIn>
 
-          <FadeIn delay={0.1} className="mt-8 max-w-4xl space-y-5">
+          <FadeIn delay={0.1} className="section-stack max-w-4xl space-y-4 md:space-y-5">
             <p className="text-lg leading-relaxed text-ink-muted">
               Khanna aggressively pushed for a <strong className="text-ink">CAATSA waiver</strong>{" "}
               allowing India to purchase Russia&apos;s S-400 missile defense system — a $5.4 billion
@@ -298,7 +309,7 @@ export function Sections({ petitionCount, onSignPetition, onCopyLink }: Sections
             </div>
           </FadeIn>
 
-          <div className="mt-10 grid gap-4 md:grid-cols-2">
+          <div className="section-stack grid gap-3 md:grid-cols-2 md:gap-4">
             <FadeIn delay={0.1}>
               <div className="exhibit-card p-6 md:p-8">
                 <AlertTriangle className="h-7 w-7 text-crimson" strokeWidth={1.5} />
@@ -317,9 +328,9 @@ export function Sections({ petitionCount, onSignPetition, onCopyLink }: Sections
                 <Scale className="h-7 w-7 text-crimson" strokeWidth={1.5} />
                 <h3 className="mt-5 font-serif text-2xl">The Anti-PAC Fraud</h3>
                 <p className="mt-3 leading-relaxed text-ink-muted">
-                  Khanna built his brand rejecting corporate PAC money — while relying on Silicon Valley
-                  bundlers who raised millions from the same tech elite he now claims to fight. That
-                  bundler base is gone. The hypocrisy remains.
+                  Khanna built his brand rejecting corporate PAC money — while relying on Silicon
+                  Valley bundlers who raised millions from the same network that elevated him. That
+                  support has moved on. The hypocrisy remains.
                 </p>
               </div>
             </FadeIn>
@@ -337,13 +348,13 @@ export function Sections({ petitionCount, onSignPetition, onCopyLink }: Sections
             />
           </FadeIn>
 
-          <FadeIn delay={0.1} className="mt-10 overflow-x-auto">
+          <FadeIn delay={0.1} className="section-stack overflow-x-auto">
             <div className="min-w-[640px] border border-file-border">
               <div className="grid grid-cols-2 border-b border-file-border bg-file-raised font-mono text-[10px] uppercase tracking-widest">
-                <div className="border-r border-file-border px-6 py-4 text-ink-faint">
+                <div className="border-r border-file-border px-4 py-3 text-ink-faint sm:px-6 sm:py-4">
                   What Khanna Says
                 </div>
-                <div className="px-6 py-4 text-crimson">What His Household Does</div>
+                <div className="px-4 py-3 text-crimson sm:px-6 sm:py-4">What His Household Does</div>
               </div>
               {CONTRADICTIONS.map((row, i) => (
                 <div
@@ -352,10 +363,12 @@ export function Sections({ petitionCount, onSignPetition, onCopyLink }: Sections
                     i % 2 === 0 ? "bg-void" : "bg-file/80"
                   }`}
                 >
-                  <div className="border-r border-file-border px-6 py-5 text-ink-muted">
+                  <div className="border-r border-file-border px-4 py-3 text-sm text-ink-muted sm:px-6 sm:py-5 sm:text-base">
                     {row.says}
                   </div>
-                  <div className="px-6 py-5 font-medium text-ink">{row.does}</div>
+                  <div className="px-4 py-3 text-sm font-medium text-ink sm:px-6 sm:py-5 sm:text-base">
+                    {row.does}
+                  </div>
                 </div>
               ))}
             </div>
@@ -378,7 +391,7 @@ export function Sections({ petitionCount, onSignPetition, onCopyLink }: Sections
             />
           </FadeIn>
 
-          <FadeIn delay={0.1} className="mt-10 max-w-4xl space-y-6">
+          <FadeIn delay={0.1} className="section-stack max-w-4xl space-y-4 md:space-y-6">
             <p className="text-lg leading-relaxed text-ink-muted sm:text-xl">
               This is not a disagreement on policy. This is a congressman who built a personal fortune
               trading the very industries he publicly demonizes — nuclear weapons, fossil fuels, defense
@@ -399,7 +412,7 @@ export function Sections({ petitionCount, onSignPetition, onCopyLink }: Sections
         </div>
       </AnimatedSection>
 
-      <AnimatedSection id="take-action" className="section-padding pb-28">
+      <AnimatedSection id="take-action" className="section-padding pb-16 md:pb-28">
         <div className="mx-auto max-w-7xl">
           <FadeIn>
             <div className="relative overflow-hidden border border-crimson/40 bg-gradient-to-br from-crimson-dark via-crimson to-[#9f1239] p-8 md:p-14">

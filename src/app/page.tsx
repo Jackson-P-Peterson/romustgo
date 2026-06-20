@@ -29,7 +29,7 @@ export default function Home() {
 
   const openPetition = useCallback(() => setModalOpen(true), []);
 
-  const handlePetitionSubmit = useCallback(() => {
+  const handlePetitionSubmit = useCallback(async () => {
     setPetitionCount((c) => c + 1);
     showToast(
       "You're signed.",

@@ -8,7 +8,7 @@ import { DONATE_URL } from "@/lib/constants";
 const NAV_LINKS = [
   { label: "The Hypocrisy", href: "#hypocrisy" },
   { label: "The Trades", href: "#trades" },
-  { label: "The Betrayal", href: "#betrayal" },
+  { label: "The Coalition", href: "#betrayal" },
   { label: "The Scandal", href: "#scandal" },
   { label: "Take Action", href: "#take-action" },
 ];
