@@ -38,9 +38,9 @@ export function Hero({ onSignPetition }: HeroProps) {
         >
           <div className="relative w-full overflow-hidden border border-file-border shadow-dossier">
             <div className="absolute left-0 right-0 top-0 z-10 h-1 bg-crimson" />
-            <div className="relative aspect-[1024/575] w-full overflow-hidden">
+            <div className="relative aspect-video w-full overflow-hidden">
               <Image
-                src="/ro-khanna.png"
+                src="/og-image.jpg"
                 alt="Ro Khanna on CNBC — Congressional Stock Trading: Should Rules Be Stricter?"
                 fill
                 priority

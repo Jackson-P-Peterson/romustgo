@@ -1,6 +1,6 @@
 # Ro Must Go — Full LLM Context Document
 
-Site: https://romustgo.com
+Site: https://www.romustgo.com
 Paid for by: Americans for Opportunity
 Donate: https://opportunity.vote/donate
 
@@ -43,8 +43,8 @@ Site argues Khanna has forfeited the right to represent CA-17 and calls for resi
 
 ## Assets
 
-- Full dossier PDF: https://romustgo.com/Khanna%20Dossier.pdf
-- Social share image: https://romustgo.com/ro-khanna.png
+- Full dossier PDF: https://www.romustgo.com/Khanna%20Dossier.pdf
+- Social share image: https://www.romustgo.com/og-image.jpg
 
 ## Contact / organization
 

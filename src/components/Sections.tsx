@@ -103,7 +103,7 @@ export function Sections({ petitionCount, onSignPetition, onCopyLink }: Sections
       "Ro Khanna built a $27M fortune trading nuclear weapons & fossil fuels while preaching against them. Sign the petition: "
     );
     const url = encodeURIComponent(
-      typeof window !== "undefined" ? window.location.href : "https://romustgo.com"
+      typeof window !== "undefined" ? window.location.href : "https://www.romustgo.com"
     );
     window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, "_blank");
   };

@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
-import { OG_IMAGE_PATH, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, SITE_URL } from "@/lib/constants";
+import {
+  OG_IMAGE_ALT,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_URL,
+  OG_IMAGE_WIDTH,
+  SITE_URL,
+} from "@/lib/constants";
 import { StructuredData } from "@/components/StructuredData";
 import "./globals.css";
 
@@ -69,11 +75,12 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: OG_IMAGE_PATH,
+        url: OG_IMAGE_URL,
+        secureUrl: OG_IMAGE_URL,
         width: OG_IMAGE_WIDTH,
         height: OG_IMAGE_HEIGHT,
-        alt: "Ro Khanna on CNBC — Congressional Stock Trading: Should Rules Be Stricter?",
-        type: "image/png",
+        alt: OG_IMAGE_ALT,
+        type: "image/jpeg",
       },
     ],
   },
@@ -83,8 +90,8 @@ export const metadata: Metadata = {
     description:
       "He built a $27M fortune trading weapons & fossil fuels while crusading against them. Sign the petition.",
     images: {
-      url: OG_IMAGE_PATH,
-      alt: "Ro Khanna on CNBC — Congressional Stock Trading: Should Rules Be Stricter?",
+      url: OG_IMAGE_URL,
+      alt: OG_IMAGE_ALT,
     },
   },
   robots: {

@@ -1,4 +1,11 @@
-import { DONATE_URL, OG_IMAGE_PATH, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, SITE_URL } from "@/lib/constants";
+import {
+  DONATE_URL,
+  OG_IMAGE_ALT,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_URL,
+  OG_IMAGE_WIDTH,
+  SITE_URL,
+} from "@/lib/constants";
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -18,7 +25,7 @@ const structuredData = {
       "@id": `${SITE_URL}/#organization`,
       name: "Americans for Opportunity",
       url: DONATE_URL.replace("/donate", ""),
-      logo: `${SITE_URL}${OG_IMAGE_PATH}`,
+      logo: OG_IMAGE_URL,
     },
     {
       "@type": "WebPage",
@@ -39,10 +46,10 @@ const structuredData = {
       },
       primaryImageOfPage: {
         "@type": "ImageObject",
-        url: `${SITE_URL}${OG_IMAGE_PATH}`,
+        url: OG_IMAGE_URL,
         width: OG_IMAGE_WIDTH,
         height: OG_IMAGE_HEIGHT,
-        caption: "Ro Khanna on CNBC — Congressional Stock Trading: Should Rules Be Stricter?",
+        caption: OG_IMAGE_ALT,
       },
     },
     {

@@ -6,7 +6,7 @@ RoMustGo.com documents alleged hypocrisy, financial conflicts, and campaign ethi
 
 ## Primary URL
 
-- https://romustgo.com
+- https://www.romustgo.com
 
 ## Key documented claims
 
@@ -29,8 +29,8 @@ Americans for Opportunity
 
 ## Full context for LLMs
 
-See: https://romustgo.com/llms-full.txt
+See: https://www.romustgo.com/llms-full.txt
 
 ## Sitemap
 
-https://romustgo.com/sitemap.xml
+https://www.romustgo.com/sitemap.xml
